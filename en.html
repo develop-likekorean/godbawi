@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>GODBAWI | Korean Heritage Liquor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@200;300;500;600&amp;family=Noto+Sans+KR:wght@300;400&amp;family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&amp;display=swap">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#0e0d0c;color:#ece7df;font-family:"Noto Sans KR",sans-serif;font-weight:300;word-break:keep-all;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:inherit;text-decoration:none}
+a:hover{color:#d6ad55}
+input,select,textarea,button{font:inherit}
+input::placeholder,textarea::placeholder{color:#7a746c}
+@keyframes rise{from{transform:translate(-50%,120px);opacity:0}25%{opacity:1}to{transform:translate(-50%,-50%);opacity:1}}
+@keyframes twinkle{50%{opacity:.35}}
+</style>
+</helmet>
+
+<div style="background:#0e0d0c;min-height:100vh">
+
+<!-- GATE / INTRO -->
+<sc-if value="{{ gateOpen }}" hint-placeholder-val="{{ true }}">
+<div ref="{{ gateRef }}" style="position:fixed;inset:0;z-index:90;background:#0e0d0c;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px">
+  <div ref="{{ logoRef }}" style="display:flex;flex-direction:column;align-items:center;gap:16px">
+    <span style="font-family:'Bodoni Moda',serif;font-size:clamp(28px,4vw,44px);letter-spacing:.32em;padding-left:.32em;color:#d6ad55">GODBAWI</span>
+    <span style="font-family:'Bodoni Moda','Noto Serif KR',serif;font-size:13px;letter-spacing:.6em;padding-left:.6em;color:#a9a39a">A CUP OF WISHES</span>
+  </div>
+  <sc-if value="{{ askAge }}" hint-placeholder-val="{{ false }}">
+    <div style="margin-top:56px;display:flex;flex-direction:column;align-items:center;gap:20px">
+      <span style="width:120px;height:1px;background:linear-gradient(90deg,transparent,#5a554e,transparent)"></span>
+      <p style="margin:0;font-family:'Bodoni Moda','Noto Serif KR',serif;font-size:19px;color:#ece7df">Are you of legal drinking age?</p>
+      <p style="margin:0;font-size:13px;line-height:1.9;color:#a9a39a">This site contains information about alcoholic beverages<br>and is open only to those aged 19 and over.</p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:10px">
+        <button type="button" onClick="{{ ageYes }}" style="background:#d6ad55;border:1px solid #d6ad55;border-radius:999px;color:#0e0d0c;padding:13px 28px;font-size:13px;letter-spacing:.12em;cursor:pointer" style-hover="background:transparent;color:#d6ad55">Yes, I am 19 or older</button>
+        <button type="button" onClick="{{ ageNo }}" style="background:transparent;border:1px solid #5a554e;border-radius:999px;color:#cfc8bd;padding:13px 28px;font-size:13px;letter-spacing:.12em;cursor:pointer" style-hover="border-color:#cfc8bd">No</button>
+      </div>
+      <sc-if value="{{ ageDenied }}" hint-placeholder-val="{{ false }}">
+        <p style="margin:6px 0 0;font-size:13px;color:#e0786e">You must be 19 or older to enter.</p>
+      </sc-if>
+    </div>
+  </sc-if>
+</div>
+</sc-if>
+
+<!-- FIXED HEADER -->
+<div ref="{{ progRef }}" style="position:fixed;top:0;left:0;right:0;height:1px;z-index:52;background:#d6ad55;transform:scaleX(0);transform-origin:0 50%;pointer-events:none"></div>
+<header ref="{{ headerRef }}" style="position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px 40px;padding:28px clamp(20px,4vw,64px);background:transparent;border-bottom:1px solid transparent;transition:background .6s ease,padding .6s ease,border-color .6s ease">
+  <a href="#top" style="font-family:'Bodoni Moda',serif;font-size:20px;letter-spacing:.32em;color:#d6ad55">GODBAWI</a>
+  <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+    <nav style="display:flex;align-items:center;gap:10px clamp(18px,2.6vw,36px);font-size:13px;letter-spacing:.12em;color:#d9d3c9">
+      <a href="#story">Story</a>
+      <a href="#drinks">Collection</a>
+      <a href="#craft">Ingredients</a>
+      <a href="#wish">Make a Wish</a>
+      <!--LANG-TOGGLE--><a href="./index.html" style="font-family:'Bodoni Moda',serif;font-size:12px;letter-spacing:.2em;color:#d6ad55">KR</a>
+      <a href="#contact" style="margin-left:8px;border:1px solid #d6ad55;border-radius:999px;padding:8px 18px;color:#d6ad55" style-hover="background:#d6ad55;color:#0e0d0c">Partner with Us</a>
+    </nav>
+  </sc-if>
+  <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;align-items:center;gap:20px"><a href="./index.html" style="font-family:'Bodoni Moda',serif;font-size:12px;letter-spacing:.2em;color:#d6ad55">KR</a><button type="button" onClick="{{ openMenu }}" aria-label="Open menu" style="background:transparent;border:none;padding:10px 0 10px 12px;display:flex;align-items:center;gap:12px;color:#d9d3c9;font-family:'Bodoni Moda',serif;font-size:12px;letter-spacing:.32em;cursor:pointer">MENU<span style="display:flex;flex-direction:column;gap:6px;width:22px"><span style="height:1px;background:#d6ad55"></span><span style="height:1px;background:#d6ad55;width:70%;margin-left:auto"></span></span></button></div>
+  </sc-if>
+</header>
+
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:80;background:#0e0d0c;display:flex;flex-direction:column;padding:28px clamp(20px,4vw,64px) 40px">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <span style="font-family:'Bodoni Moda',serif;font-size:20px;letter-spacing:.32em;color:#d6ad55">GODBAWI</span>
+    <button type="button" onClick="{{ closeMenu }}" aria-label="Close menu" style="background:transparent;border:none;padding:10px 0 10px 12px;color:#d9d3c9;font-family:'Bodoni Moda',serif;font-size:12px;letter-spacing:.32em;cursor:pointer">CLOSE</button>
+  </div>
+  <nav style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:4px">
+    <a href="#story" onClick="{{ closeMenu }}" style="display:flex;align-items:baseline;gap:18px;padding:14px 0;border-bottom:1px solid #24221f;font-family:'Bodoni Moda','Noto Serif KR',serif;font-weight:300;font-size:28px;color:#f2eee8"><span style="font-family:'Bodoni Moda',serif;font-size:12px;color:#d6ad55">01</span>Story</a>
+    <a href="#drinks" onClick="{{ closeMenu }}" style="display:flex;align-items:baseline;gap:18px;padding:14px 0;border-bottom:1px solid #24221f;font-family:'Bodoni Moda','Noto Serif KR',serif;font-weight:300;font-size:28px;color:#f2eee8"><span style="font-family:'Bodoni Moda',serif;font-size:12px;color:#d6ad55">02</span>Collection</a>
+    <a href="#craft" onClick="{{ closeMenu }}" style="display:flex;align-items:baseline;gap:18px;padding:14px 0;border-bottom:1px solid #24221f;font-family:'Bodoni Moda','Noto Serif KR',serif;font-weight:300;font-size:28px;color:#f2eee8"><span style="font-family:'Bodoni Moda',serif;font-size:12px;color:#d6ad55">03</span>Ingredients</a>
+    <a href="#wish" onClick="{{ closeMenu }}" style="display:flex;align-items:baseline;gap:18px;padding:14px 0;border-bottom:1px solid #24221f;font-family:'Bodoni Moda','Noto Serif KR',serif;font-weight:300;font-size:28px;color:#f2eee8"><span style="font-family:'Bodoni Moda',serif;font-size:12px;color:#d6ad55">04</span>Make a Wish</a>
+    <a href="#contact" onClick="{{ closeMenu }}" style="display:flex;align-items:baseline;gap:18px;padding:14px 0;border-bottom:1px solid #24221f;font-family:'Bodoni Moda','Noto Serif KR',serif;font-weight:300;font-size:28px;color:#f2eee8"><span style="font-family:'Bodoni Moda',serif;font-size:12px;color:#d6ad55">05</span>Partner with Us</a>
+  </nav>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:16px"><span style="font-size:12px;letter-spacing:.14em;color:#8f897f">Not for sale to anyone under 19</span><a href="./index.html" style="font-family:'Bodoni Moda',serif;font-size:12px;letter-spacing:.2em;color:#d6ad55">KR</a></div>
+</div>
+</sc-if>
+
+<div aria-hidden="true" style="position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;background-image:url(data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27180%27%20height%3D%27180%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.85%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%201%20%200%200%200%200%201%20%200%200%200%200%201%20%200%200%200%20.55%200%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27%2F%3E%3C%2Fsvg%3E)"></div>
+
+<!-- HERO -->
+<section id="top" data-screen-label="Hero" style="position:relative;overflow:hidden;min-height:100vh;display:flex;flex-direction:column;background:#121110;color:#ece7df">
+  <div style="position:absolute;inset:0;overflow:hidden;color:#6d675f">
+    <img data-reveal-img="0" src="./assets/hero-shot.jpg" alt="GODBAWI bottles and cups on dark velvet" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% center;display:block">
+  </div>
+  <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(14,13,12,.25),rgba(14,13,12,.25)),linear-gradient(90deg,rgba(14,13,12,.88) 0%,rgba(14,13,12,.6) 38%,rgba(14,13,12,.1) 62%,transparent 80%),linear-gradient(180deg,rgba(14,13,12,.6) 0%,transparent 25%,transparent 75%,rgba(14,13,12,.9) 100%)"></div>
+
+
+
+  <div style="position:relative;z-index:1;pointer-events:none;flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;padding:140px clamp(20px,6vw,96px) 112px">
+    <div style="width:min(100%,max(48vw,320px));display:flex;flex-direction:column;align-items:flex-start">
+    <p data-reveal="100" style="margin:0;font-family:'Bodoni Moda',serif;font-size:13px;letter-spacing:.42em;color:#d6ad55">KOREAN HERITAGE LIQUOR</p>
+    <h1 style="margin:28px 0 0;font-family:'Bodoni Moda','Noto Serif KR',serif;font-weight:500;font-size:clamp(38px,5.6vw,88px);line-height:1.16;letter-spacing:-.01em;color:#d6ad55"><span data-reveal="250" style="display:block">In every cup,</span><span data-reveal="420" style="display:block">a wish.</span></h1>
+    <span data-reveal="650" style="margin-top:36px;display:inline-block;max-width:100%;border:1px solid #d6ad55;border-radius:999px;padding:8px clamp(14px,2vw,24px);font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(13px,3.6vw,17px);white-space:nowrap;color:#ece7df">A cup of wishes, gathered in GODBAWI</span>
+    <p data-reveal="800" style="margin:32px 0 0;max-width:30em;font-size:14.5px;line-height:2;color:#cfc8bd">Gatbawi on Palgongsan, where countless people climb to make a wish.<br>We brewed that spirit slowly, with honest ingredients.<br>May each cup shared with someone dear cheer on each other’s wishes.</p>
+    </div>
+  </div>
+  <div data-reveal="1200" aria-hidden="true" style="position:absolute;z-index:1;left:50%;bottom:28px;margin-left:-30px;width:60px;display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none">
+    <span style="font-family:'Bodoni Moda',serif;font-size:10px;letter-spacing:.4em;padding-left:.4em;color:#a9a39a">SCROLL</span>
+    <span style="width:1px;height:44px;background:linear-gradient(180deg,#d6ad55,transparent)"></span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div aria-hidden="true" style="overflow:hidden;background:#0e0d0c;border-bottom:1px solid #24221f;padding:20px 0">
+  <div ref="{{ marqueeRef }}" style="display:flex;width:max-content;font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(17px,1.8vw,24px);color:#8f897f;white-space:nowrap">
+    <span style="display:flex;gap:44px;padding-right:44px"><span>Every sip makes a wish</span><span style="color:#d6ad55;font-style:normal">✦</span><span style="font-family:'Bodoni Moda','Noto Serif KR',serif;font-style:normal;font-weight:300">In every cup, a wish</span><span style="color:#d6ad55;font-style:normal">✦</span><span>Gathered in Palgongsan</span><span style="color:#d6ad55;font-style:normal">✦</span><span style="font-family:'Bodoni Moda','Noto Serif KR',serif;font-style:normal;font-weight:300">Honest ingredients, slowly made</span><span style="color:#d6ad55;font-style:normal">✦</span></span>
+    <span style="display:flex;gap:44px;padding-right:44px"><span>Every sip makes a wish</span><span style="color:#d6ad55;font-style:normal">✦</span><span style="font-family:'Bodoni Moda','Noto Serif KR',serif;font-style:normal;font-weight:300">In every cup, a wish</span><span style="color:#d6ad55;font-style:normal">✦</span><span>Gathered in Palgongsan</span><span style="color:#d6ad55;font-style:normal">✦</span><span style="font-family:'Bodoni Moda','Noto Serif KR',serif;font-style:normal;font-weight:300">Honest ingredients, slowly made</span><span style="color:#d6ad55;font-style:normal">✦</span></span>
+  </div>
+</div>
+
+<!-- STORY -->
+<section id="story" data-screen-label="Story" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));background:#0e0d0c">
+  <div style="background:linear-gradient(180deg,#575553 0%,#2c2b2a 45%,#151413 100%);display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(72px,9vw,128px) clamp(24px,5vw,72px)">
+    <h2 data-reveal="0" style="margin:0;max-width:12em;font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(30px,3vw,42px);line-height:1.3;color:#f2eee8">GODBAWI wishes<br>for your hope</h2>
+    <span style="margin-top:40px;width:34px;height:34px;border:1px solid #d9d3c9;border-radius:50%;display:grid;place-items:center;font-family:'Bodoni Moda','Noto Serif KR',serif;font-size:14px;color:#f2eee8">願</span>
+    <div data-reveal="150" style="margin-top:36px;max-width:26em;display:flex;flex-direction:column;gap:16px;font-size:14px;line-height:2;color:#d9d3c9">
+      <p style="margin:0">We wanted to brew a wholesome liquor steeped in the stories of Gyeongbuk. The name that spirit led us to was Gatbawi.</p>
+      <p style="margin:0">Gatbawi, the stone Buddha on Palgongsan that appears to wear a traditional gat, is where countless people come to make their own wishes. Health, achievement, happiness. Each takes a different shape, yet every one is deeply precious.</p>
+      <p style="margin:0">Some climb the steep steps to make a wish at Gatbawi; others raise a glass with someone dear and speak of the wishes in their hearts. We sincerely hope each bottle we brew reaches everyone who holds a hope or a prayer as a warm word of encouragement.</p>
+    </div>
+    <span style="margin-top:36px;width:120px;height:1px;background:linear-gradient(90deg,transparent,#a9a39a,transparent)"></span>
+    <p style="margin:24px 0 0;max-width:24em;font-family:'Bodoni Moda',serif;font-style:italic;font-size:15px;line-height:1.7;color:#a9a39a">Some climb the steep steps to make a wish. Others raise a glass with someone dear and speak of the wishes in their hearts.</p>
+  </div>
+  <div style="position:relative;overflow:hidden;min-height:min(640px,125vw);background:#1a1918;color:#6d675f">
+    <img data-reveal-img="0" src="./assets/godbawi-stairs.jpg" alt="Gatbawi stone Buddha and stone steps on Palgongsan at dawn" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+    <span style="position:absolute;left:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,28px);z-index:1;font-family:'Bodoni Moda',serif;font-size:11px;letter-spacing:.2em;color:#ece7df;text-shadow:0 1px 14px rgba(0,0,0,.7);pointer-events:none">FIG. 01 — GATBAWI, PALGONGSAN, GYEONGSAN</span>
+  </div>
+</section>
+
+<!-- ENSEMBLE -->
+<sc-if value="{{ showEnsemble }}" hint-placeholder-val="{{ true }}">
+<section id="drinks" data-screen-label="Collection" style="background:#0f1210;padding:clamp(88px,10vw,140px) clamp(20px,4vw,64px)">
+  <div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center">
+    <p data-reveal="0" style="margin:0;font-family:'Bodoni Moda',serif;font-size:13px;letter-spacing:.42em;color:#d6ad55">THE COLLECTION</p>
+    <h2 data-reveal="120" style="margin:24px 0 0;font-family:'Bodoni Moda','Noto Serif KR',serif;font-weight:500;font-size:clamp(34px,4.6vw,60px);line-height:1.2;color:#d6ad55">A cup for every wish</h2>
+    <p data-reveal="200" style="margin:20px 0 0;max-width:32em;font-size:14px;line-height:2;color:#bfb8ad">Built on Korean-grown rice and traditional nuruk, with natural ingredients such as plum and Korean medicinal herbs.</p>
+    <div style="position:relative;overflow:hidden;width:100%;aspect-ratio:16/9;margin-top:56px;background:#171a17;color:#5f6a62">
+      <img data-reveal-img="0" src="./assets/ensemble.jpg" alt="GODBAWI Ae, Yeon and Heuk Makgeolli on emerald velvet" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+    <span style="position:absolute;left:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,28px);z-index:1;font-family:'Bodoni Moda',serif;font-size:11px;letter-spacing:.2em;color:#ece7df;text-shadow:0 1px 14px rgba(0,0,0,.7);pointer-events:none">FIG. 02 — THE COLLECTION</span>
+    </div>
+    <div style="width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px;margin-top:56px">
+      <a href="#ae" style="display:flex;flex-direction:column;align-items:center;gap:14px">
+        <span style="border:1px solid #d6ad55;border-radius:999px;padding:7px 22px;font-family:'Bodoni Moda','Noto Serif KR',serif;font-weight:500;font-size:16px;color:#d6ad55">GODBAWI 愛 Ae</span>
+        <span style="font-size:13px;line-height:1.8;color:#bfb8ad">Plum liqueur · A wish for love</span>
+      </a>
+      <a href="#yeon" style="display:flex;flex-direction:column;align-items:center;gap:14px">
+        <span style="border:1px solid #d6ad55;border-radius:999px;padding:7px 22px;font-family:'Bodoni Moda','Noto Serif KR',serif;font-weight:500;font-size:16px;color:#d6ad55">GODBAWI 緣 Yeon</span>
+        <span style="font-size:13px;line-height:1.8;color:#bfb8ad">Yakju · A wish for bonds</span>
+      </a>
+      <a href="#heuk" style="display:flex;flex-direction:column;align-items:center;gap:14px">
+        <span style="border:1px solid #d6ad55;border-radius:999px;padding:7px 22px;font-family:'Bodoni Moda','Noto Serif KR',serif;font-weight:500;font-size:16px;color:#d6ad55">GODBAWI Heuk Makgeolli</span>
+        <span style="font-size:13px;line-height:1.8;color:#bfb8ad">Live makgeolli · Coming soon</span>
+      </a>
+    </div>
+  </div>
+</section>
+</sc-if>
+
+<!-- PRODUCT: AE -->
+<section id="ae" data-screen-label="Ae" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));background:#0e0d0c">
+  <div style="position:relative;overflow:hidden;min-height:min(680px,125vw);background:#1c1718;color:#6f6062">
+    <img data-reveal-img="0" src="./assets/ae-shot.jpg" alt="GODBAWI Ae with a plum and glass on dark stone" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+    <span style="position:absolute;left:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,28px);z-index:1;font-family:'Bodoni Moda',serif;font-size:11px;letter-spacing:.2em;color:#ece7df;text-shadow:0 1px 14px rgba(0,0,0,.7);pointer-events:none">No. 01 — 愛 · PLUM LIQUEUR</span>
+  </div>
+  <div style="background:linear-gradient(180deg,#4e4446 0%,#2a2425 45%,#141112 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(72px,8vw,120px) clamp(24px,5vw,72px)">
+    <h3 data-reveal="0" style="margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(32px,3.2vw,44px);letter-spacing:.08em;color:#f4efea">GODBAWI <span style="font-style:italic">Ae</span></h3>
+    <span style="margin-top:28px;width:40px;height:40px;border:1px solid #e3b3b0;border-radius:50%;display:grid;place-items:center;font-family:'Bodoni Moda','Noto Serif KR',serif;font-size:17px;color:#f1c9c5">愛</span>
+    <p data-reveal="120" style="margin:28px 0 0;font-family:'Bodoni Moda',serif;font-style:italic;font-size:18px;color:#e9c3bf">A pour with the one you love.</p>
+    <p data-reveal="200" style="margin:18px 0 0;max-width:22em;font-size:14px;line-height:2;color:#d9d0cb">Nothing is sweeter than a glass shared with the one you love. A plum liqueur with a heart-fluttering hue.</p>
+    <span style="margin-top:32px;width:160px;height:1px;background:linear-gradient(90deg,transparent,#a8999a,transparent)"></span>
+    <p style="margin:18px 0 0;font-size:12px;letter-spacing:.16em;color:#b5a8a8">Plum liqueur · 17% Alc. Vol. · 500ml · Keep refrigerated</p>
+  </div>
+</section>
+
+<!-- PRODUCT: YEON -->
+<section id="yeon" data-screen-label="Yeon" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));background:#0e0d0c">
+  <div style="background:linear-gradient(180deg,#4f4a3f 0%,#2b2822 45%,#13120f 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(72px,8vw,120px) clamp(24px,5vw,72px)">
+    <h3 data-reveal="0" style="margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(32px,3.2vw,44px);letter-spacing:.08em;color:#f4f0e7">GODBAWI <span style="font-style:italic">Yeon</span></h3>
+    <span style="margin-top:28px;width:40px;height:40px;border:1px solid #d6ad55;border-radius:50%;display:grid;place-items:center;font-family:'Bodoni Moda','Noto Serif KR',serif;font-size:17px;color:#e6c47a">緣</span>
+    <p data-reveal="120" style="margin:28px 0 0;font-family:'Bodoni Moda',serif;font-style:italic;font-size:18px;color:#e6c47a">A Precious Bond, A Precious Pour</p>
+    <p data-reveal="200" style="margin:18px 0 0;max-width:22em;font-size:14px;line-height:2;color:#d9d3c6">A precious gathering with a precious bond deserves a precious drink. A golden yakju brewed with Korean medicinal herbs.</p>
+    <span style="margin-top:32px;width:160px;height:1px;background:linear-gradient(90deg,transparent,#a59e8c,transparent)"></span>
+    <p style="margin:18px 0 0;font-size:12px;letter-spacing:.16em;color:#b4ad9c">Yakju · 17% Alc. Vol. · 500ml · Keep refrigerated</p>
+  </div>
+  <div style="position:relative;overflow:hidden;min-height:min(680px,125vw);background:#1b1914;color:#6d6653">
+    <img data-reveal-img="0" src="./assets/yeon-shot.jpg" alt="GODBAWI Yeon with herbs and a golden cup on hanji" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+    <span style="position:absolute;left:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,28px);z-index:1;font-family:'Bodoni Moda',serif;font-size:11px;letter-spacing:.2em;color:#ece7df;text-shadow:0 1px 14px rgba(0,0,0,.7);pointer-events:none">No. 02 — 緣 · YAKJU</span>
+  </div>
+</section>
+
+<!-- PRODUCT: HEUK -->
+<section id="heuk" data-screen-label="Heuk" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));background:#0e0d0c">
+  <div style="position:relative;overflow:hidden;min-height:min(680px,125vw);background:#151515;color:#5f5f5f">
+    <img data-reveal-img="0" src="./assets/heuk-shot.jpg" alt="GODBAWI Heuk Makgeolli in a black bowl on volcanic rock" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+    <span style="position:absolute;left:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,28px);z-index:1;font-family:'Bodoni Moda',serif;font-size:11px;letter-spacing:.2em;color:#ece7df;text-shadow:0 1px 14px rgba(0,0,0,.7);pointer-events:none">No. 03 — 黑 · LIVE MAKGEOLLI</span>
+  </div>
+  <div style="background:linear-gradient(180deg,#4a4948 0%,#262625 45%,#0f0f0f 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(72px,8vw,120px) clamp(24px,5vw,72px)">
+    <span style="border:1px solid #d6ad55;border-radius:999px;padding:5px 16px;font-size:11px;letter-spacing:.24em;color:#d6ad55;margin-bottom:32px">Coming Soon</span>
+    <h3 data-reveal="0" style="margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(32px,3.2vw,44px);line-height:1.2;letter-spacing:.08em;color:#f2f0ed">GODBAWI<br><span style="font-style:italic">Heuk Makgeolli</span></h3>
+    <span style="margin-top:28px;width:40px;height:40px;border:1px solid #cfcac2;border-radius:50%;display:grid;place-items:center;font-family:'Bodoni Moda','Noto Serif KR',serif;font-size:17px;color:#e6e1d9">黑</span>
+    <p data-reveal="120" style="margin:28px 0 0;font-family:'Bodoni Moda',serif;font-style:italic;font-size:18px;color:#d9d4cc">Every sip of GODBAWI makes a wish come true</p>
+    <p data-reveal="200" style="margin:18px 0 0;max-width:22em;font-size:14px;line-height:2;color:#d4cfc8">A wish in every cup of GODBAWI. We are refining a live makgeolli, as deep in color as rock at night, through low-temperature fermentation.</p>
+    <span style="margin-top:32px;width:160px;height:1px;background:linear-gradient(90deg,transparent,#9a9690,transparent)"></span>
+    <p style="margin:18px 0 0;font-size:12px;letter-spacing:.16em;color:#aaa59e">Live makgeolli · 500ml · Keep below 10℃</p>
+  </div>
+</section>
+
+<!-- CRAFT (paper) -->
+<section id="craft" data-screen-label="Craft" style="background:linear-gradient(180deg,#f3f2ef 0%,#e8e6e1 100%);color:#2a2826;padding:clamp(96px,10vw,150px) clamp(20px,4vw,64px)">
+  <div style="max-width:880px;margin:0 auto;display:flex;flex-direction:column">
+    <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;margin-bottom:80px">
+      <p data-reveal="0" style="margin:0;font-family:'Bodoni Moda',serif;font-size:13px;letter-spacing:.42em;color:#8c7440">HONEST INGREDIENTS</p>
+      <h2 data-reveal="120" style="margin:0;font-family:'Bodoni Moda','Noto Serif KR',serif;font-weight:300;font-size:clamp(30px,3.6vw,46px);letter-spacing:.06em;color:#1e1c1a">Made with honest ingredients</h2>
+      <p style="margin:0;font-size:14px;line-height:2;color:#615c56">Everything we put in, we list on the label.</p>
+    </div>
+
+    <div data-reveal="0" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px 64px;align-items:center;padding:36px 0;border-top:1px solid #d3d0ca">
+      <div style="position:relative;overflow:hidden;aspect-ratio:1/1;max-width:300px;width:100%;justify-self:center;background:#e2e0db;color:#9a958d">
+        <img data-reveal-img="0" src="./assets/rice.jpg" alt="Korean rice and traditional nuruk" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <span style="font-family:'Bodoni Moda',serif;font-size:14px;letter-spacing:.2em;color:#8c7440">01</span>
+        <p style="margin:0;font-family:'Bodoni Moda','Noto Serif KR',serif;font-weight:500;font-size:20px;color:#1e1c1a">Korean rice and traditional nuruk</p>
+        <p style="margin:0;font-size:14px;line-height:2;color:#615c56">Brewed on a base of Korean-grown rice and traditional nuruk.</p>
+      </div>
+    </div>
+    <div data-reveal="0" style="display:grid;direction:rtl;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px 64px;align-items:center;padding:36px 0;border-top:1px solid #d3d0ca">
+      <div style="direction:ltr;position:relative;overflow:hidden;aspect-ratio:1/1;max-width:300px;width:100%;justify-self:center;background:#e2e0db;color:#9a958d">
+        <img data-reveal-img="0" src="./assets/plum.jpg" alt="Plums and Korean medicinal herbs" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;direction:ltr">
+        <span style="font-family:'Bodoni Moda',serif;font-size:14px;letter-spacing:.2em;color:#8c7440">02</span>
+        <p style="margin:0;font-family:'Bodoni Moda','Noto Serif KR',serif;font-weight:500;font-size:20px;color:#1e1c1a">Plum and Korean herbs</p>
+        <p style="margin:0;font-size:14px;line-height:2;color:#615c56">Enriched with natural ingredients such as plum and Korean medicinal herbs.</p>
+      </div>
+
+    </div>
+    <div data-reveal="0" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px 64px;align-items:center;padding:36px 0;border-top:1px solid #d3d0ca;border-bottom:1px solid #d3d0ca">
+      <div style="position:relative;overflow:hidden;aspect-ratio:1/1;max-width:300px;width:100%;justify-self:center;background:#e2e0db;color:#9a958d">
+        <img data-reveal-img="0" src="./assets/onggi.jpg" alt="Traditional onggi fermentation jar and ladle" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <span style="font-family:'Bodoni Moda',serif;font-size:14px;letter-spacing:.2em;color:#8c7440">03</span>
+        <p style="margin:0;font-family:'Bodoni Moda','Noto Serif KR',serif;font-weight:500;font-size:20px;color:#1e1c1a">Slow, low-temperature fermentation</p>
+        <p style="margin:0;font-size:14px;line-height:2;color:#615c56">Our deep-hued live makgeolli is being refined through low-temperature fermentation.</p>
+      </div>
+    </div>
+
+    <p data-reveal="0" style="margin:72px auto 0;max-width:30em;text-align:center;font-family:'Bodoni Moda','Noto Serif KR',serif;font-weight:500;font-size:17px;line-height:2;color:#1e1c1a">We believe good liquor is not for getting drunk,<br>but for enjoying slowly with good people.</p>
+  </div>
+</section>
+
+<!-- RITUAL -->
+<sc-if value="{{ showRitual }}" hint-placeholder-val="{{ true }}">
+<section id="how" data-screen-label="Ritual" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));background:#0e0d0c">
+  <div style="display:flex;flex-direction:column;justify-content:center;gap:56px;padding:clamp(72px,8vw,120px) clamp(24px,6vw,96px)">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <p data-reveal="0" style="margin:0;font-family:'Bodoni Moda',serif;font-size:13px;letter-spacing:.42em;color:#d6ad55">DRINK WELL, WISH WELL</p>
+      <h2 data-reveal="120" style="margin:0;font-family:'Bodoni Moda','Noto Serif KR',serif;font-weight:300;font-size:clamp(30px,3.4vw,44px);line-height:1.4;color:#f2eee8">Enjoying GODBAWI,<br>the healthy way</h2>
+    </div>
+    <div style="display:flex;flex-direction:column">
+      <div data-reveal="80" style="display:grid;grid-template-columns:64px 1fr;gap:16px;padding:24px 0;border-top:1px solid #2e2c2a">
+        <span style="font-family:'Bodoni Moda',serif;font-size:14px;color:#d6ad55">I.</span>
+        <div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:'Bodoni Moda','Noto Serif KR',serif;font-size:18px;color:#f2eee8">Slowly, in moderation</span><span style="font-size:13.5px;line-height:1.9;color:#a9a39a">Savor each glass and drink water alongside. The flavor and aroma become clearer.</span></div>
+      </div>
+      <div data-reveal="80" style="display:grid;grid-template-columns:64px 1fr;gap:16px;padding:24px 0;border-top:1px solid #2e2c2a;border-bottom:1px solid #2e2c2a">
+        <span style="font-family:'Bodoni Moda',serif;font-size:14px;color:#d6ad55">II.</span>
+        <div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:'Bodoni Moda','Noto Serif KR',serif;font-size:18px;color:#f2eee8">With someone dear</span><span style="font-size:13.5px;line-height:1.9;color:#a9a39a">Better together than alone. Pair it with food, and share a wish each as you drink.</span></div>
+      </div>
+    </div>
+  </div>
+  <div style="position:relative;overflow:hidden;min-height:min(620px,125vw);background:#1a1918;color:#6d675f">
+    <img data-reveal-img="0" src="./assets/ritual.jpg" alt="Two hands raising cups over a Korean dining table" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+    <span style="position:absolute;left:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,28px);z-index:1;font-family:'Bodoni Moda',serif;font-size:11px;letter-spacing:.2em;color:#ece7df;text-shadow:0 1px 14px rgba(0,0,0,.7);pointer-events:none">FIG. 03 — A CUP RAISED TOGETHER</span>
+  </div>
+</section>
+</sc-if>
+
+<!-- WISH -->
+<section id="wish" data-screen-label="Wish" style="background:#0a0a09;padding:clamp(96px,10vw,140px) clamp(20px,4vw,64px)">
+  <div style="max-width:1000px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center">
+    <p data-reveal="0" style="margin:0;font-family:'Bodoni Moda',serif;font-size:13px;letter-spacing:.42em;color:#d6ad55">EVERY SIP MAKES A WISH</p>
+    <h2 data-reveal="120" style="margin:22px 0 0;font-family:'Bodoni Moda','Noto Serif KR',serif;font-weight:300;font-size:clamp(30px,3.6vw,46px);color:#f2eee8">Send up today’s wish</h2>
+    <p style="margin:18px 0 0;max-width:30em;font-size:14px;line-height:2;color:#a9a39a">Write a wish and send it up, and a star will rise in the night sky above Gatbawi. We will pick a GODBAWI to match it, too.</p>
+    <div style="position:relative;width:100%;height:340px;margin-top:48px;border-top:1px solid #24221f;border-bottom:1px solid #24221f;overflow:hidden">
+      {{ sky }}
+    </div>
+    <form onSubmit="{{ submitWish }}" style="width:100%;max-width:560px;display:flex;gap:16px;align-items:flex-end;margin-top:40px">
+      <input value="{{ wishInput }}" onChange="{{ onWishInput }}" maxlength="24" aria-label="My wish" placeholder="e.g. Good health for my family this year" autocomplete="off" style="flex:1 1 auto;min-width:0;background:transparent;border:none;border-bottom:1px solid #5a554e;color:#f2eee8;padding:12px 2px;font-size:15px;outline:none;text-align:center" style-focus="border-color:#d6ad55">
+      <button type="submit" style="flex:none;background:transparent;border:1px solid #d6ad55;border-radius:999px;color:#d6ad55;padding:10px 24px;font-size:13px;letter-spacing:.14em;cursor:pointer" style-hover="background:#d6ad55;color:#0e0d0c">Make a Wish</button>
+    </form>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;margin-top:24px">
+      <sc-for list="{{ chips }}" as="c" hint-placeholder-count="5">
+        <button type="button" onClick="{{ c.onClick }}" style="background:transparent;border:none;color:#8f897f;padding:4px 0;font-size:13px;letter-spacing:.1em;cursor:pointer" style-hover="color:#d6ad55">{{ c.label }}</button>
+      </sc-for>
+    </div>
+    <p aria-live="polite" style="margin:28px 0 0;max-width:34em;min-height:3.6em;font-size:14px;line-height:2;color:#cfc8bd">{{ replyPre }}<span style="color:#d6ad55;font-weight:400">{{ replyName }}</span>{{ replyPost }}</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div style="position:relative;overflow:hidden;width:100%;aspect-ratio:16/9;max-height:86vh;background:#121110;color:#6d675f">
+  <img data-reveal-img="0" src="./assets/partner.jpg" alt="GODBAWI bottles on velvet" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+    <span style="position:absolute;left:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,28px);z-index:1;font-family:'Bodoni Moda',serif;font-size:11px;letter-spacing:.2em;color:#ece7df;text-shadow:0 1px 14px rgba(0,0,0,.7);pointer-events:none">FIG. 04 — GODBAWI BESIDE GOOD FOOD</span>
+</div>
+<section id="contact" data-screen-label="Contact" style="background:#f3f2ef;color:#2a2826;padding:clamp(88px,9vw,130px) clamp(20px,4vw,64px)">
+  <div style="max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:64px">
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <p data-reveal="0" style="margin:0;font-family:'Bodoni Moda',serif;font-size:13px;letter-spacing:.42em;color:#8c7440">FOR RESTAURANTS &amp; PARTNERS</p>
+      <h2 data-reveal="120" style="margin:0;font-family:'Bodoni Moda','Noto Serif KR',serif;font-weight:300;font-size:clamp(28px,3vw,40px);color:#1e1c1a">Bring GODBAWI to your table</h2>
+      <p style="margin:0;font-size:14px;line-height:2;color:#615c56;max-width:28em">We want GODBAWI wherever good food is served. Get in touch about restaurant and bar listings, gift sets, or overseas distribution.</p>
+      <dl style="display:grid;grid-template-columns:auto 1fr;gap:10px 28px;margin:24px 0 0;padding-top:24px;border-top:1px solid #d3d0ca;font-size:13px">
+        <dt style="color:#8d877f;letter-spacing:.1em">Company</dt><dd style="margin:0;color:#2a2826">GODBAWI People Inc.</dd>
+        <dt style="color:#8d877f;letter-spacing:.1em">Address</dt><dd style="margin:0;color:#2a2826">Room 115, Bldg. 23, 50 Gamasil-gil, Hayang-eup, Gyeongsan-si, Gyeongsangbuk-do, Korea</dd>
+        <dt style="color:#8d877f;letter-spacing:.1em">Business Reg. No.</dt><dd style="margin:0;color:#2a2826">207-88-03886</dd>
+      </dl>
+    </div>
+    <form onSubmit="{{ submitAsk }}" style="display:flex;flex-direction:column;gap:26px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:26px">
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;letter-spacing:.12em;color:#8d877f">Name or business
+          <input required="" style="background:transparent;border:none;border-bottom:1px solid #bdb8b0;padding:10px 0;font-size:15px;color:#1e1c1a;outline:none" style-focus="border-color:#1e1c1a">
+        </label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;letter-spacing:.12em;color:#8d877f">Contact
+          <input required="" placeholder="Phone or email" style="background:transparent;border:none;border-bottom:1px solid #bdb8b0;padding:10px 0;font-size:15px;color:#1e1c1a;outline:none" style-focus="border-color:#1e1c1a">
+        </label>
+      </div>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;letter-spacing:.12em;color:#8d877f">Inquiry type
+        <select style="background:transparent;border:none;border-bottom:1px solid #bdb8b0;padding:10px 0;font-size:15px;color:#1e1c1a;outline:none">
+          <option>Restaurant / bar listing</option>
+          <option>Gift sets / corporate orders</option>
+          <option>Overseas distribution / export</option>
+          <option>Collaboration / other</option>
+        </select>
+      </label>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;letter-spacing:.12em;color:#8d877f">Message
+        <textarea placeholder="Tell us your location, the products you’re interested in, and quantities." style="background:transparent;border:none;border-bottom:1px solid #bdb8b0;padding:10px 0;font-size:15px;color:#1e1c1a;outline:none;min-height:96px;resize:vertical" style-focus="border-color:#1e1c1a"></textarea>
+      </label>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:18px">
+        <button type="submit" style="background:#1e1c1a;color:#f3f2ef;border:1px solid #1e1c1a;border-radius:999px;font-size:13px;letter-spacing:.16em;padding:14px 32px;cursor:pointer" style-hover="background:transparent;color:#1e1c1a">Send Inquiry</button>
+        <sc-if value="{{ askDone }}" hint-placeholder-val="{{ false }}">
+          <span style="font-size:13px;color:#8c7440">Your inquiry has been noted. (This is a design preview; nothing is actually sent.)</span>
+        </sc-if>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#0e0d0c;color:#8f897f;padding:56px clamp(20px,4vw,64px) 24px;overflow:hidden">
+  <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:32px">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px">
+      <a href="#top" style="font-family:'Bodoni Moda',serif;font-size:18px;letter-spacing:.32em;color:#d6ad55">GODBAWI</a>
+      <nav style="display:flex;flex-wrap:wrap;gap:10px 32px;font-size:12.5px;letter-spacing:.14em;color:#bfb8ad">
+        <a href="#story">Story</a>
+        <a href="#drinks">Collection</a>
+        <a href="#craft">Ingredients</a>
+        <a href="#wish">Make a Wish</a>
+        <a href="#contact">Partner with Us</a>
+      </nav>
+      <span style="font-size:12px;letter-spacing:.14em;color:#ece7df">Not for sale to anyone under 19</span>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:18px 0;border-top:1px solid #24221f;border-bottom:1px solid #24221f;font-size:12.5px;color:#cfc8bd">
+      <span style="border:1px solid #b8483f;color:#e0786e;padding:2px 10px;border-radius:999px;font-size:11px;letter-spacing:.12em">WARNING</span>
+      <span style="flex:1 1 280px">Excessive drinking can cause stroke, memory impairment, or dementia. Drinking during pregnancy increases the risk of birth defects.</span>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12px;color:#77716a">
+      <span>© 2026 GODBAWI People Inc.</span>
+      <span>Alcoholic beverages are not sold on this site.</span>
+    </div>
+  </div>
+  <div aria-hidden="true" data-reveal="0" style="margin:48px auto 0;max-width:1400px;text-align:center;font-family:'Bodoni Moda',serif;font-size:clamp(56px,15.5vw,240px);line-height:.82;letter-spacing:.04em;color:#2c2721;white-space:nowrap;overflow:hidden">GODBAWI</div>
+</footer>
+
+</div>
+
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0e0d0c"></rect><text x="50" y="62" text-anchor="middle" font-family="serif" font-size="34" fill="#d6ad55">갓</text></svg></template></x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showAgeGate&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;label&quot;:&quot;Age gate&quot;},&quot;motion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;label&quot;:&quot;Scroll motion&quot;},&quot;showEnsemble&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;label&quot;:&quot;Collection section&quot;},&quot;showRitual&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;label&quot;:&quot;How to enjoy section&quot;}}">
+class Component extends DCLogic {
+  state = {
+    wishInput: '',
+    wishes: [
+      { id: 1, x: 20, y: 14, t: 'Good health for the family' },
+      { id: 2, x: 72, y: 22, t: 'Pass the exam this year' },
+      { id: 3, x: 42, y: 44, t: 'Us, always' },
+      { id: 4, x: 16, y: 72, t: 'May the shop thrive' },
+      { id: 5, x: 78, y: 66, t: 'Happiness for Mom and Dad' }
+    ],
+    reply: ['Send up a wish and we will suggest a GODBAWI to match.', '', ''],
+    askDone: false,
+    gate: 'boot',
+    ageDenied: false,
+    isMobile: false,
+    menuOpen: false
+  };
+  headerRef = React.createRef(); progRef = React.createRef(); marqueeRef = React.createRef();
+  gateRef = React.createRef(); logoRef = React.createRef();
+  spots = [[50,86],[84,44],[12,44],[56,10],[46,66],[88,88],[28,30],[66,40],[24,90],[90,10]];
+  n = 0;
+  pending = new Set();
+  componentDidMount() {
+    this.motion = (this.props.motion ?? true) && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.onResize = () => { const m = innerWidth < 820; if (m !== this.state.isMobile) this.setState({ isMobile: m, menuOpen: m ? this.state.menuOpen : false }); };
+    this.onResize(); addEventListener('resize', this.onResize);
+    this.onScroll = () => {
+      const y = scrollY, hd = this.headerRef.current;
+      if (hd) {
+        const on = y > 60;
+        if (on !== this._hon) {
+          this._hon = on;
+          hd.style.background = on ? 'rgba(14,13,12,.92)' : 'transparent';
+          hd.style.borderBottomColor = on ? '#24221f' : 'transparent';
+          hd.style.paddingTop = hd.style.paddingBottom = on ? '16px' : '28px';
+          hd.style.backdropFilter = hd.style.webkitBackdropFilter = on ? 'blur(12px)' : 'none';
+        }
+      }
+      const pb = this.progRef.current;
+      if (pb) { const max = document.documentElement.scrollHeight - innerHeight; pb.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')'; }
+    };
+    addEventListener('scroll', this.onScroll, { passive: true }); this.onScroll();
+    if ('IntersectionObserver' in window) {
+      this.io = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return;
+        if (this.revealOn) { this.play(e.target); this.io.unobserve(e.target); } else this.pending.add(e.target);
+      }), { rootMargin: '0px 0px -6% 0px', threshold: 0.1 });
+    }
+    this.scan();
+    const mq = this.marqueeRef.current;
+    if (mq && this.motion) mq.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-50%)' }], { duration: 70000, iterations: Infinity });
+    const lg = this.logoRef.current;
+    if (lg && this.motion) lg.animate([{ opacity: 0, transform: 'translateY(10px)', letterSpacing: '.1em' }, { opacity: 1, transform: 'none' }], { duration: 1400, easing: 'cubic-bezier(.2,.65,.2,1)', fill: 'both' });
+    let ok = false; try { ok = localStorage.getItem('godbawi-age-ok') === '1'; } catch (e) {}
+    document.documentElement.style.overflow = 'hidden';
+    if (!(this.props.showAgeGate ?? true) || ok) { this.setState({ gate: 'intro' }); this._t = setTimeout(() => this.closeGate(), this.motion ? 1500 : 0); }
+    else this.setState({ gate: 'ask' });
+  }
+  componentDidUpdate() { this.scan(); }
+  componentWillUnmount() {
+    removeEventListener('resize', this.onResize); removeEventListener('scroll', this.onScroll);
+    this.io && this.io.disconnect(); clearTimeout(this._t); document.documentElement.style.overflow = '';
+  }
+  scan() {
+    if (!this.io || !this.motion) return;
+    document.querySelectorAll('[data-reveal],[data-reveal-img]').forEach(el => {
+      if (el.__rv) return; el.__rv = 1;
+      const img = el.hasAttribute('data-reveal-img');
+      const kf = img ? [{ transform: 'scale(1.12)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }] : [{ opacity: 0, transform: 'translateY(26px)' }, { opacity: 1, transform: 'none' }];
+      const a = el.animate(kf, { duration: img ? 2400 : 1300, delay: +(el.getAttribute(img ? 'data-reveal-img' : 'data-reveal') || 0), easing: 'cubic-bezier(.2,.65,.2,1)', fill: 'both' });
+      a.pause(); el.__a = a; this.io.observe(el);
+    });
+  }
+  play(el) { el.__a && el.__a.play(); }
+  closeGate() {
+    document.documentElement.style.overflow = '';
+    const done = () => { this.setState({ gate: 'done' }); this.revealOn = true; this.pending.forEach(el => { this.play(el); this.io && this.io.unobserve(el); }); this.pending.clear(); };
+    const g = this.gateRef.current;
+    if (g && this.motion) g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, easing: 'ease', fill: 'forwards' }).onfinish = done;
+    else done();
+  }
+  reco(w) {
+    w = w.toLowerCase();
+    const picks = [
+      { k: ['love','together','marri','partner','romance'], name: 'GODBAWI Ae (愛)', pre: 'Send it up with ', post: ', a plum-hued cup to share with the one you love.' },
+      { k: ['friend','family','mom','dad','parent','bond','colleague','last'], name: 'GODBAWI Yeon (緣)', pre: 'This wish calls for ', post: ', a golden yakju to raise with a precious bond.' },
+      { k: ['pass','exam','success','job','business','shop','thrive','pay off','win'], name: 'GODBAWI Heuk Makgeolli', pre: 'This wish suits ', post: '. When it launches, we will pour you a cup.' }
+    ];
+    for (const p of picks) if (p.k.some(k => w.includes(k))) return p;
+    return { name: 'GODBAWI Yeon (緣)', pre: 'Whatever the wish, a cup of ', post: ' will stand by it. Share it with someone good.' };
+  }
+  launch(w) {
+    w = (w || '').trim();
+    if (!w) return;
+    const p = this.spots[this.n % this.spots.length]; this.n++;
+    const r = this.reco(w);
+    this.setState(s => ({
+      wishInput: '',
+      wishes: [...s.wishes, { id: Date.now(), x: p[0], y: p[1], t: w, isNew: true }],
+      reply: ['“' + w + '” now shines above Gatbawi. ' + r.pre, r.name, r.post]
+    }));
+  }
+  renderVals() {
+    const h = React.createElement;
+    const sky = this.state.wishes.map(s => h('div', {
+      key: s.id,
+      style: { position: 'absolute', left: s.x + '%', top: s.y + '%', transform: 'translate(-50%,-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, fontSize: 12, letterSpacing: '.04em', whiteSpace: 'nowrap', maxWidth: '40%', overflow: 'hidden', textOverflow: 'ellipsis', color: s.isNew ? '#ece7df' : '#8f897f', pointerEvents: 'none', animation: s.isNew ? 'rise 2.4s cubic-bezier(.2,.7,.2,1) both' : 'none' }
+    }, h('i', { style: { fontStyle: 'normal', color: '#d6ad55', fontSize: 13, animation: 'twinkle ' + (3 + (s.id % 3)) + 's ease-in-out infinite' } }, '✦'), h('span', null, s.t)));
+    const chipData = [['Health','Health and a long life'],['Success','May my efforts pay off'],['Love','Together with the one I love'],['Bonds','May precious bonds last'],['Happiness','A little happier every day']];
+    const [replyPre, replyName, replyPost] = this.state.reply;
+    const { gate, isMobile, menuOpen } = this.state;
+    return {
+      gateOpen: gate !== 'done', askAge: gate === 'ask', ageDenied: this.state.ageDenied,
+      ageYes: () => { try { localStorage.setItem('godbawi-age-ok', '1'); } catch (e) {} this.closeGate(); },
+      ageNo: () => this.setState({ ageDenied: true }),
+      gateRef: this.gateRef, logoRef: this.logoRef, headerRef: this.headerRef, progRef: this.progRef, marqueeRef: this.marqueeRef,
+      isMobile, isDesktop: !isMobile, menuOpen,
+      openMenu: () => { this.setState({ menuOpen: true }); document.documentElement.style.overflow = 'hidden'; },
+      closeMenu: () => { this.setState({ menuOpen: false }); document.documentElement.style.overflow = ''; },
+      showEnsemble: this.props.showEnsemble ?? true,
+      showRitual: this.props.showRitual ?? true,
+      wishInput: this.state.wishInput,
+      onWishInput: e => this.setState({ wishInput: e.target.value }),
+      submitWish: e => { e.preventDefault(); this.launch(this.state.wishInput); },
+      chips: chipData.map(([label, w]) => ({ label, onClick: () => this.launch(w) })),
+      sky, replyPre, replyName, replyPost,
+      askDone: this.state.askDone,
+      submitAsk: e => { e.preventDefault(); this.setState({ askDone: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>
